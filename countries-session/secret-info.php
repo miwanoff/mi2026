@@ -1,11 +1,13 @@
 <?php
 require_once "functions.php";
-if (isset($_SESSION['authorized']) && check_role( $_SESSION['login']) == "admin") {
-    
-    include "db.php";
-    include "header.php"; 
-    echo "<h2>Секретна інформація для  {$_SESSION['login']}</h2>";
+
+$login = $_SESSION['login'] ?? '';
+if (!empty($_SESSION['authorized']) && check_admin($login)) {
+    include "header.php";
+    $safeLogin = htmlspecialchars((string)$login, ENT_QUOTES, 'UTF-8');
+    echo "<h2>Секретна інформація для {$safeLogin}</h2>";
     include "footer.php";
 } else {
     header("Location: index.php");
+    exit;
 }
